@@ -7,6 +7,13 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- A public `reflective_geomip` entry for the [Reflective GeoMIP store](https://source.coop/reflective/geomipzarr)
+  on Source Cooperative: essential 2D atmosphere outputs (30 monthly
+  variables, daily `tas` and `pr`, CMOR names) for every GeoMIP G6
+  scenario and SSP2-4.5 across CESM2-WACCM, CESM2-WACCM-MA, CESM2-CAM,
+  E3SMv2, E3SMv3, MIROC-ES2H and UKESM1-1. Parameters are `model`,
+  `scenario`, `frequency` (month/day) and `ensemble` (default `'all'`,
+  since member labels differ by model). Experimental.
 - `catalog.esgf` keeps downloaded ESGF files in a shared S3 cache,
   `s3://reflective-persistent-prod-large/esgf-cache/`, instead of the local
   `~/.esgf/` directory, which fills the small home volumes on the hub. Each

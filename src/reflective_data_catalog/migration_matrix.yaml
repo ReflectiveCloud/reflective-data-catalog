@@ -107,7 +107,9 @@ kwargs:
   time_frequency: "per-entry parameter on ARISE CESM entries"
   version: "per-entry parameter on ukesm1_arise_cmip6, and the dataset release (Icechunk branch or tag, default v1.0.0) on the carbonplan_* entries"
   method: "per-entry parameter on the carbonplan_* entries (bcsd, qdmsd)"
-  scenario: "per-entry parameter on the carbonplan_* entries (historical, ssp245, g6_1p5k, g6_1p5k_end); selects the ensemble default"
+  scenario: "per-entry parameter on the carbonplan_* entries (historical, ssp245, g6_1p5k, g6_1p5k_end), where it selects the ensemble default, and on reflective_geomip (SSP2-4.5, G6-1.5K-SAI, G6-1.5K-SAI-End, G6-1.5K-HiLLA, G6-0.5K-SAI, G6-1.5K-MCB)"
+  model: "per-entry parameter on reflective_geomip (CESM2-WACCM, CESM2-WACCM-MA, CESM2-CAM, E3SMv2, E3SMv3, MIROC-ES2H, UKESM1-1)"
+  frequency: "per-entry parameter on reflective_geomip (month, day)"
 
 # Stability dispositions for every catalog entry at v1.0 (deliberate freeze).
 stability:
@@ -148,6 +150,10 @@ stability:
   carbonplan_ukesm1_downscaled: stable
   carbonplan_cesm2_waccm_debiased_coarse: stable
   carbonplan_ukesm1_debiased_coarse: stable
+  # Reflective GeoMIP store (Source Cooperative, public consolidated Zarr v3,
+  # model/scenario/atmos_2d/frequency groups): live-opened credential-free
+  # 2026-12-07 across all 41 groups. Experimental while the store is new.
+  reflective_geomip: experimental
 
 # Bucket-verified corrections applied in U2 (from tests/fixtures/bucket_inventory.json).
 verified_corrections:

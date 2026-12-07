@@ -50,6 +50,7 @@ Rendered from `src/reflective_data_catalog/migration_matrix.yaml` (schema v1). D
 | `carbonplan_ukesm1_downscaled` | stable |
 | `carbonplan_cesm2_waccm_debiased_coarse` | stable |
 | `carbonplan_ukesm1_debiased_coarse` | stable |
+| `reflective_geomip` | experimental |
 
 ## Kwarg dispositions
 
@@ -64,7 +65,9 @@ Rendered from `src/reflective_data_catalog/migration_matrix.yaml` (schema v1). D
 | `time_frequency` | per-entry parameter on ARISE CESM entries |
 | `version` | per-entry parameter on ukesm1_arise_cmip6, and the dataset release (Icechunk branch or tag, default v1.0.0) on the carbonplan_* entries |
 | `method` | per-entry parameter on the carbonplan_* entries (bcsd, qdmsd) |
-| `scenario` | per-entry parameter on the carbonplan_* entries (historical, ssp245, g6_1p5k, g6_1p5k_end); selects the ensemble default |
+| `scenario` | per-entry parameter on the carbonplan_* entries (historical, ssp245, g6_1p5k, g6_1p5k_end), where it selects the ensemble default, and on reflective_geomip (SSP2-4.5, G6-1.5K-SAI, G6-1.5K-SAI-End, G6-1.5K-HiLLA, G6-0.5K-SAI, G6-1.5K-MCB) |
+| `model` | per-entry parameter on reflective_geomip (CESM2-WACCM, CESM2-WACCM-MA, CESM2-CAM, E3SMv2, E3SMv3, MIROC-ES2H, UKESM1-1) |
+| `frequency` | per-entry parameter on reflective_geomip (month, day) |
 
 ## API changes
 

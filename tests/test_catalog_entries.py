@@ -633,6 +633,37 @@ def test_carbonplan_ensemble_defaults_follow_scenario(catalog):
     assert explicit._params["ensemble"] == "001"
 
 
+def test_reflective_geomip_groups_and_full_ensemble_default(catalog):
+    """One store for every model/scenario; member labels differ by model,
+    so the default keeps the whole ensemble and a label selects one."""
+    import numpy as np
+    import xarray as xr
+
+    entry = catalog["sources"]["reflective_geomip"]
+    src = CatalogSource("reflective_geomip", entry, FakeFS())
+    assert src.url == "s3://us-west-2.opendata.source.coop/reflective/geomipzarr"
+    assert (
+        src._render(entry["args"]["group"]) == "CESM2-WACCM/G6-1.5K-SAI/atmos_2d/month"
+    )
+    picked = CatalogSource(
+        "reflective_geomip",
+        entry,
+        FakeFS(),
+        model="UKESM1-1",
+        scenario="SSP2-4.5",
+        frequency="day",
+        ensemble="r2i1p1f1",
+    )
+    assert picked._render(entry["args"]["group"]) == "UKESM1-1/SSP2-4.5/atmos_2d/day"
+
+    ds = xr.Dataset(
+        {"tas": (("member", "time"), np.zeros((3, 2)))},
+        coords={"member": ["r12i1p1f1", "r2i1p1f1", "r3i1p1f1"], "time": [0, 1]},
+    )
+    assert src._apply_selection(ds).sizes["member"] == 3
+    assert "member" not in picked._apply_selection(ds).dims
+
+
 @pytest.fixture
 def icechunk_entry(tmp_path):
     """A local Icechunk repo laid out like the CarbonPlan stores.

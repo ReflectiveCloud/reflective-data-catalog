@@ -745,6 +745,22 @@
         }
       ]
     },
+    "reflective_geomip": {
+      "anon": true,
+      "audited_at": "2026-12-07T22:50:03+00:00",
+      "driver": "zarr",
+      "urls": [
+        {
+          "consolidated": true,
+          "exists": true,
+          "facets": {},
+          "rendered_default": "s3://us-west-2.opendata.source.coop/reflective/geomipzarr",
+          "status": "verified",
+          "template": "s3://us-west-2.opendata.source.coop/reflective/geomipzarr",
+          "zarr_format": 3
+        }
+      ]
+    },
     "simulator_cesm2_waccm_ma_0p5k_sai": {
       "anon": false,
       "driver": "zarr",
