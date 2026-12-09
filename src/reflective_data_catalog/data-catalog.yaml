@@ -1319,3 +1319,53 @@ sources:
       data_access: "public"
       hosted_on: "AWS, external - Source Cooperative (us-west-2)"
       tags: ["geoengineering", "SAI", "bias-corrected", "CarbonPlan", "UKESM1-1-LL", "G6-1.5K", "ERA5", "daily", "public"]
+
+  # ============================================================================
+  # Reflective GeoMIP store (Source Cooperative, public)
+  # Every GeoMIP G6 scenario and model on the Reflective archive in one
+  # consolidated Zarr v3 store: <model>/<scenario>/atmos_2d/<month|day>/<variable>
+  # ============================================================================
+
+  reflective_geomip:
+    driver: zarr
+    description: "Reflective GeoMIP store: essential 2D atmosphere outputs (30 monthly CMOR variables; daily tas and pr) from every GeoMIP G6 scenario and model on the Reflective archive, in one public Zarr store on Source Cooperative. Native grids, except E3SM (regridded conservatively to 1x1 degree)."
+    args:
+      urlpath: "s3://us-west-2.opendata.source.coop/reflective/geomipzarr"
+      group: "{{model}}/{{scenario}}/{{realm}}/{{frequency}}"
+      consolidated: true
+      storage_options:
+        anon: true
+    parameters:
+      model:
+        description: "Model (CESM2-WACCM, CESM2-WACCM-MA, CESM2-CAM, E3SMv2, E3SMv3, MIROC-ES2H, UKESM1-1)"
+        type: str
+        default: "CESM2-WACCM"
+      scenario:
+        description: "Scenario (SSP2-4.5, G6-1.5K-SAI, G6-1.5K-SAI-End, G6-1.5K-HiLLA, G6-0.5K-SAI, G6-1.5K-MCB); not every model has every scenario — use list_tables() or discover()"
+        type: str
+        default: "G6-1.5K-SAI"
+      realm:
+        description: "Realm group (atmos_2d)"
+        type: str
+        default: "atmos_2d"
+      frequency:
+        description: "Output frequency (month: 30 variables, day: tas and pr); a few model/scenario pairs have only one"
+        type: str
+        default: "month"
+      ensemble:
+        description: "Ensemble member, selected along the member dimension; labels differ by model (001, 0101, r01, r12i1p1f2, ...). Default 'all' returns the full ensemble"
+        type: str
+        default: "all"
+    metadata:
+      experiment: "GeoMIP G6 (all scenarios)"
+      models: ["CESM2-WACCM", "CESM2-WACCM-MA", "CESM2-CAM", "E3SMv2", "E3SMv3", "MIROC-ES2H", "UKESM1-1"]
+      scenarios: ["SSP2-4.5", "G6-1.5K-SAI", "G6-1.5K-SAI-End", "G6-1.5K-HiLLA", "G6-0.5K-SAI", "G6-1.5K-MCB"]
+      variable_names: "CMOR (tas, pr, rsdt, ...); see the store's root 'variables' attribute"
+      grid: "native; E3SMv2/E3SMv3 regridded conservatively to 1x1 degree"
+      missing_data: "NaN where a member lacks part of the group's time axis; each variable's 'missing_data' attribute lists the affected members and periods"
+      select_map:
+        member: ensemble
+      landing_page: "https://source.coop/reflective/geomipzarr"
+      data_access: "public"
+      hosted_on: "AWS, external - Source Cooperative (us-west-2)"
+      tags: ["geoengineering", "GeoMIP", "G6", "SAI", "MCB", "HiLLA", "multi-model", "CMOR", "monthly", "daily", "public"]

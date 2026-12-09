@@ -74,7 +74,7 @@ Missing credentials raise a `MissingCredentialsError` that names the missing con
 
 ## Available Sources
 
-All 31 sources come from the packaged catalog file (`src/reflective_data_catalog/data-catalog.yaml`). Entries marked *experimental* are still being populated or verified — see [docs/migration-matrix.md](./docs/migration-matrix.md) for the authoritative stability listing.
+All 32 sources come from the packaged catalog file (`src/reflective_data_catalog/data-catalog.yaml`). Entries marked *experimental* are still being populated or verified — see [docs/migration-matrix.md](./docs/migration-matrix.md) for the authoritative stability listing.
 
 | Source | Model | Experiment | Driver | Access | Stability |
 |--------|-------|------------|--------|--------|-----------|
@@ -110,6 +110,7 @@ All 31 sources come from the packaged catalog file (`src/reflective_data_catalog
 | `carbonplan_ukesm1_downscaled` | UKESM1-1-LL | historical / SSP2-4.5 / G6-1.5K, downscaled 0.25° daily (CarbonPlan) | icechunk | Public | stable |
 | `carbonplan_cesm2_waccm_debiased_coarse` | CESM2-WACCM6 | as above, bias-corrected on the GCM grid (CarbonPlan) | icechunk | Public | stable |
 | `carbonplan_ukesm1_debiased_coarse` | UKESM1-1-LL | as above, bias-corrected on the GCM grid (CarbonPlan) | icechunk | Public | stable |
+| `reflective_geomip` | CESM2-WACCM, CESM2-WACCM-MA, CESM2-CAM, E3SMv2, E3SMv3, MIROC-ES2H, UKESM1-1 | every GeoMIP G6 scenario + SSP2-4.5 (`model=`, `scenario=`) | zarr | Public | **experimental** |
 
 The ten `simulator_*` entries are the public simulator-input stores (`simulator-inputs/` on the R2 bucket): grouped Zarr stores of monthly (CESM-MA also daily) 2D atmosphere fields with `table`/`realm` groups (`Mon/atmos_2d` default, plus `atmos_2d_derived` and `atmos_2d_tasminmax`) and a 3-member ensemble selected exactly like the other public CESM/MIROC entries.
 
@@ -124,6 +125,17 @@ src = rdc.carbonplan_ukesm1_downscaled(scenario="historical")
 src.list_ensembles()   # ['u-by791']
 src.list_variables()   # ['pr', 'rsds', 'tas', 'tasmax', 'tasmin']
 ```
+
+The `reflective_geomip` entry is the [Reflective GeoMIP store](https://source.coop/reflective/geomipzarr) on Source Cooperative: one public Zarr store holding the essential 2D atmosphere outputs of every GeoMIP G6 scenario and model on the Reflective archive. It has 30 monthly variables and daily `tas` and `pr`, all with CMOR names and units. Each call opens one `model`/`scenario`/`frequency` group (default `CESM2-WACCM`, `G6-1.5K-SAI`, `month`). Grids are native, except E3SM, which is regridded to 1x1 degree. Member labels differ by model (`001`, `0101`, `r01`, `r12i1p1f2`), so `ensemble` defaults to `'all'`. A name that does not exist raises an error listing the real choices:
+
+```python
+ds = rdc.reflective_geomip(model="MIROC-ES2H", scenario="G6-1.5K-HiLLA").to_dask()
+daily = rdc.reflective_geomip(
+    model="UKESM1-1", scenario="SSP2-4.5", frequency="day", ensemble="r2i1p1f1"
+).to_dask()
+```
+
+Where a member has no data for part of a group's time span, values are NaN, and each variable's `missing_data` attribute lists the affected members and periods.
 
 ## Usage
 
